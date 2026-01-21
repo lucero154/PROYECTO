@@ -8,4 +8,6 @@ import com.app.Sistema_Hotel.Model.Habitacion;
 @Repository
 public interface HabitacionRepository extends JpaRepository<Habitacion, Integer> {
 
+    long countByEstado(String estado);
+
 }

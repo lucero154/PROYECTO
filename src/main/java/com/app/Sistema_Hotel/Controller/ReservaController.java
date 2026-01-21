@@ -38,14 +38,19 @@ public class ReservaController {
     // POST - CREAR RESERVA
     // =============================
     @PostMapping
-    public ResponseEntity<Reserva> crear(@RequestBody Reserva reserva) {
+public ResponseEntity<Reserva> crear(@RequestBody Reserva reserva) {
+  if (reserva.getHabitacion() == null || reserva.getHabitacion().getId_habitacion() == null) {
+    throw new RuntimeException("Debe seleccionar una habitación");
+}
 
-        Reserva reservaGuardada = reservaService.crearReserva(reserva);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(reservaGuardada);
-    }
+    Reserva reservaGuardada = reservaService.crearReserva(reserva);
+
+    return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(reservaGuardada);
+}
+
 
     // =============================
     // PUT - ACTUALIZAR RESERVA
